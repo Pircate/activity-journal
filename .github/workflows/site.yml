@@ -134,7 +134,7 @@ jobs:
       - name: Email website update result
         env:
           SMTP_PASSWORD: ${{ secrets.SITE_SMTP_PASSWORD }}
-          SITE_URL: ${{ needs.update-and-deploy.outputs.page_url || 'https://pircate.github.io/activity-journal/' }}
+          SITE_URL: ${{ needs.update-and-deploy.outputs.page_url || 'https://pogacha.top/' }}
           DEPLOYED_COMMIT: ${{ needs.update-and-deploy.outputs.deployed_commit || github.sha }}
           UPDATE_RESULT: ${{ needs.update-and-deploy.result }}
           GITHUB_TOKEN: ${{ github.token }}
