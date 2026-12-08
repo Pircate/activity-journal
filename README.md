@@ -8,13 +8,13 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 
 **[访问网站 ↗](https://pogacha.top/)**
 
-[功能与预览](#功能与预览) / [整体架构](#整体架构) / [同步与发布流程](#同步与发布流程) / [前端设计](#前端设计) / [数据约定](#数据约定) / [本地开发](#本地开发) / [部署与维护](#部署与维护)
+[功能与预览](#功能与预览) / [整体架构](#整体架构) / [同步与发布流程](#同步与发布流程) / [前端设计](#前端设计) / [数据约定](#数据约定) / [目录结构](#目录结构) / [本地开发](#本地开发) / [部署与维护](#部署与维护)
 
 ## 功能与预览
 
 | 功能 | 可以做什么 |
 | --- | --- |
-| 记录与查询 | 查看最近七天摘要，按日期、运动类型和距离筛选全部历史 |
+| 记录与查询 | 查看最近 7 天或本周摘要，按日期、运动类型和距离筛选并排序全部历史 |
 | 活动日历 | 用全年热力图或手机月历回看每天的运动，切换距离、时长与负荷 |
 | 周月趋势 | 按周、月汇总运动量，将本周、本月与上一周期的同期数据比较 |
 | 成绩与积累 | 查看跑步最佳用时、骑行距离与功率纪录，追踪里程、次数和活跃日等累计目标 |
@@ -23,9 +23,9 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 
 ### 桌面概览
 
-最近七天摘要支持在最近 7 天与本周之间切换，汇总次数、距离、爬升、时长和训练负荷；点选热力图日期即可查看当天记录。
+近期摘要支持在最近 7 天与本周之间切换，汇总次数、距离、爬升、时长和训练负荷；点选热力图日期即可查看当天记录。
 
-![桌面概览：最近七天摘要、活动卡片、年度统计与每日热力图](docs/images/desktop-overview.png)
+![桌面概览：近期摘要、活动卡片、年度统计与每日热力图](docs/images/desktop-overview.png)
 
 <details>
 <summary><strong>运动趋势</strong>：周月汇总与同期对比</summary>
@@ -90,7 +90,7 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 | 取数与合并 | `scripts/fetch-site-data.mjs`、`scripts/activity-sync.mjs` | 查询平台数据，按真实平台标识关联，保留未返回的历史与已知指标 |
 | 成绩同步 | `scripts/update-personal-bests.mjs` | 获取全历史配速、功率曲线，候选功率纪录按原始流四舍五入，并从活动快照计算最远骑行 |
 | 静态构建 | `scripts/build.mjs` | 读取资料和快照，生成内嵌首屏数据的 `docs/index.html` 与 `docs/annual.html` |
-| 展示与交互 | `docs/app.js`、`docs/*.mjs`、`docs/style.css` | 日历、筛选、趋势、报表与装备展示，以及同源快照刷新 |
+| 展示与交互 | `docs/app.js`、`docs/annual.js`、`docs/*.mjs`、`docs/style.css`、`docs/annual.css` | 日历、筛选、趋势、报表、年度回顾与装备展示，以及同源快照刷新 |
 | 结果通知 | `scripts/notify-site.py` | 独立发送发布成功或失败邮件，并提供运行日志链接 |
 
 ### 为什么这样设计
@@ -135,6 +135,8 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 ![前端刷新流程图：页面先用内嵌快照展示首屏，初始化交互后请求同源 JSON，校验通过且快照或北京时间日期变化时更新区域，否则保留当前内容与交互状态](docs/images/activity-frontend-refresh.png)
 
 请求使用 `no-cache` 进行缓存再验证；活动快照比当前版本更旧时不覆盖页面。脚本与样式使用内容哈希版本号，依赖模块沿用同一版本，避免代码更新后继续加载旧缓存。活动数据和成绩分别刷新，失败时各自保留已显示内容。
+
+年度回顾页在构建时内嵌所有可用年份的报告，`annual.js` 负责初始化年份切换、章节导航与封面导出，不再请求额外的活动快照。
 
 ### 模块与状态边界
 
@@ -203,14 +205,16 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 │   ├── activities.json           # 活动与装备公开快照
 │   ├── personal-bests.json        # 个人最佳成绩公开快照
 │   ├── app.js                    # 浏览器入口
+│   ├── annual.js                 # 年度回顾入口
 │   ├── *.mjs                     # 计算与展示模块
 │   ├── style.css                 # 页面样式
+│   ├── annual.css                # 年度回顾样式
 │   ├── images/                   # README 图片与流程图源文件
 │   ├── SITE-SYNC.md              # 数据与合并规则
 │   └── WEBHOOK.md                # 部署、Secrets 与恢复操作
 ├── scripts/                      # 同步、构建、通知与测试
-├── data/                         # 品牌配置、个人资料、力量组数与功率成绩缓存
-├── workers/strava-webhook/        # Worker 与 Durable Object
+├── data/                         # 品牌配置、个人资料、力量组数、功率成绩缓存与同步状态
+├── workers/strava-webhook/       # Worker 与 Durable Object
 ├── .github/workflows/site.yml    # 云端同步与发布入口
 └── output/                       # 临时产物，不提交
 ```
@@ -222,7 +226,7 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 ```sh
 npm ci
 node scripts/build.mjs
-python3 -m http.server 8787 --bind 127.0.0.1 --directory docs
+python -m http.server 8787 --bind 127.0.0.1 --directory docs
 ```
 
 访问 <http://127.0.0.1:8787/>。修改页面结构时编辑 `scripts/build.mjs`，修改计算或交互时编辑 `docs/` 下对应模块，然后重新构建；不要直接修改生成的 `docs/index.html` 或 `docs/annual.html`。
@@ -232,7 +236,7 @@ python3 -m http.server 8787 --bind 127.0.0.1 --directory docs
 
 ```sh
 npm test
-python3 -m unittest discover -s scripts -p 'test_*.py'
+python -m unittest discover -s scripts -p 'test_*.py'
 node scripts/build.mjs
 npm run worker:check
 ```
