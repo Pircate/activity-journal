@@ -2,10 +2,21 @@
   "sourcePolicyVersion": 2,
   "period": {
     "start": "2020-01-01",
-    "end": "2026-12-06"
+    "end": "2026-12-08"
   },
-  "syncedAt": "2026-12-06 20:32:09 +08:00",
+  "syncedAt": "2026-12-08 20:48:06 +08:00",
   "activities": [
+    {
+      "date": "2026-12-08",
+      "startTime": "19:47:03",
+      "sport": "VirtualRide",
+      "distanceKm": 30.183400000000002,
+      "durationSeconds": 3513,
+      "elevationGain": 65,
+      "trainingLoad": 44,
+      "stravaUrl": "https://www.strava.com/activities/21272733530",
+      "activityUrl": "https://intervals.icu/activities/i219911439"
+    },
     {
       "date": "2026-12-06",
       "startTime": "19:19:34",
@@ -22238,16 +22249,16 @@
       {
         "name": "CYCPLUS R200",
         "type": "Bike",
-        "distanceKm": 5260.047,
+        "distanceKm": 5290.2305,
         "components": [
           {
             "name": "青野链条",
             "type": "Chain",
-            "distanceKm": 5286.708,
+            "distanceKm": 5316.8915,
             "replacement": {
               "status": "available",
               "date": "2025-10-12",
-              "distanceKm": 5286.708
+              "distanceKm": 5316.8915
             },
             "sharedBy": [
               "CYCPLUS R200",
@@ -22258,11 +22269,11 @@
           {
             "name": "青野牙盘",
             "type": "Chainrings",
-            "distanceKm": 5286.708,
+            "distanceKm": 5316.8915,
             "replacement": {
               "status": "available",
               "date": "2025-10-12",
-              "distanceKm": 5286.708
+              "distanceKm": 5316.8915
             },
             "sharedBy": [
               "CYCPLUS R200",
@@ -22273,11 +22284,11 @@
           {
             "name": "R200 飞轮",
             "type": "Cassette",
-            "distanceKm": 5260.046,
+            "distanceKm": 5290.2295,
             "replacement": {
               "status": "available",
               "date": "2025-09-29",
-              "distanceKm": 5260.046
+              "distanceKm": 5290.2295
             }
           }
         ]
@@ -22310,11 +22321,11 @@
           {
             "name": "青野链条",
             "type": "Chain",
-            "distanceKm": 5286.708,
+            "distanceKm": 5316.8915,
             "replacement": {
               "status": "available",
               "date": "2025-10-12",
-              "distanceKm": 5286.708
+              "distanceKm": 5316.8915
             },
             "sharedBy": [
               "CYCPLUS R200",
@@ -22325,11 +22336,11 @@
           {
             "name": "青野牙盘",
             "type": "Chainrings",
-            "distanceKm": 5286.708,
+            "distanceKm": 5316.8915,
             "replacement": {
               "status": "available",
               "date": "2025-10-12",
-              "distanceKm": 5286.708
+              "distanceKm": 5316.8915
             },
             "sharedBy": [
               "CYCPLUS R200",
