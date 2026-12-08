@@ -69,11 +69,12 @@ async function workspace(t) {
   await writeFile(join(path,'docs/activities.json'),JSON.stringify(snapshot()));
   await writeFile(join(path,'docs/personal-bests.json'),JSON.stringify(pb));
   await writeFile(join(path,'docs/index.html'),'previous html');
+  await writeFile(join(path,'docs/annual.html'),'previous annual html');
   await writeFile(join(path,'data/strength-sets.json'),'[]');
   await writeFile(join(path,'data/profile.json'),JSON.stringify({...profile,name:'旧姓名'}));
   return path;
 }
-const syncOptions=directory=>({directory,now,corosInput, fetchActivities:async options=>{const merged=merge({...options,previous:options.baseData,window:syncWindow(null,options.now)});options.onReport(merged.report);options.onProfile(profile);return merged.data;},fetchBests:async()=>pb,render:async options=>{assert.deepEqual(options.profile,profile);return 'new html';},finishTime:()=>now});
+const syncOptions=directory=>({directory,now,corosInput, fetchActivities:async options=>{const merged=merge({...options,previous:options.baseData,window:syncWindow(null,options.now)});options.onReport(merged.report);options.onProfile(profile);return merged.data;},fetchBests:async()=>pb,render:async options=>{assert.deepEqual(options.profile,profile);return 'new html';},renderAnnual:async options=>{assert.deepEqual(options.profile,profile);return 'new annual html';},finishTime:()=>now});
 
 test('整个同步成功后才推进游标，下一次执行为增量', async t => {
   const path=await workspace(t), options=syncOptions(path);
@@ -86,7 +87,7 @@ test('整个同步成功后才推进游标，下一次执行为增量', async t 
 });
 
 test('COROS、活动、装备、成绩、构建失败及替换中断均保留旧文件和游标', async t => {
-  const path=await workspace(t),options=syncOptions(path), files=['docs/activities.json','docs/personal-bests.json','docs/index.html','data/profile.json','data/strength-sets.json'];
+  const path=await workspace(t),options=syncOptions(path), files=['docs/activities.json','docs/personal-bests.json','docs/index.html','docs/annual.html','data/profile.json','data/strength-sets.json'];
   const before=await Promise.all(files.map(f=>readFile(join(path,f),'utf8')));
   for(const change of [
     {corosInput:{...corosInput,records:null}},

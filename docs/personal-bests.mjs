@@ -10,6 +10,7 @@ const events = {
   longestRide:{label:'最远距离', unit:'km'}, cp5:{label:'5 分钟功率', unit:'W'}, cp10:{label:'10 分钟功率', unit:'W'},
   cp20:{label:'20 分钟功率', unit:'W'},
 };
+export const personalBestEventLabel = event => events[event]?.label ?? event;
 const eventOrder = Object.values(personalBestEvents).flat();
 const eventSport = new Map(Object.entries(personalBestEvents).flatMap(([sport, events]) => events.map(event => [event, sport])));
 export const compareRecordHistory = (a, b) => a.date.localeCompare(b.date) || (a.startTime ?? '').localeCompare(b.startTime ?? '') ||
@@ -56,6 +57,7 @@ export function validatePersonalBests(data) {
 
 const historyValue = (event, value) => events[event].unit === 'seconds' ? formatTime(Math.round(value))
   : events[event].unit === 'km' ? formatDistance(value) + ' km' : Math.round(value) + ' W';
+export const personalBestValueText = historyValue;
 
 export function personalRecordTimeline(data, {event = ''} = {}) {
   validatePersonalBests(data);

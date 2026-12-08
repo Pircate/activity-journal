@@ -36,12 +36,12 @@ function summarize(records, unknown = false) {
   return unknown ? {...summary, count:null, distanceKm:null, durationSeconds:null, trainingLoad:null} : summary;
 }
 
-export function createReport(data, mode, selection, today = beijingDate()) {
-  if (!['month', 'year'].includes(mode) || !(mode === 'month' ? /^\d{4}-(0[1-9]|1[0-2])$/ : /^\d{4}$/).test(selection)) throw new Error('请选择有效的报表周期。');
+export function createReport(data, selection, today = beijingDate()) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(selection)) throw new Error('请选择有效的报表周期。');
   const year = selection.slice(0, 4);
-  const start = mode === 'month' ? selection + '-01' : year + '-01-01';
+  const start = selection + '-01';
   if (!availableYears(data, today).includes(year) || start > today) throw new Error('请选择已开始且在记录范围内的周期。');
-  const fullEnd = mode === 'month' ? new Date(Date.UTC(Number(year), Number(selection.slice(5)), 0)).toISOString().slice(0, 10) : year + '-12-31';
+  const fullEnd = new Date(Date.UTC(Number(year), Number(selection.slice(5)), 0)).toISOString().slice(0, 10);
   const end = fullEnd < today ? fullEnd : today;
   const journal = createJournal(data, today, year);
   const daily = journal.daily.filter(day => day.date >= start && day.date <= end);
@@ -57,19 +57,13 @@ export function createReport(data, mode, selection, today = beijingDate()) {
     return {label, ...summarize(records, !records.length && pending), incomplete:pending};
   };
   // 横轴只保留已开始的月份／日期，缺失标记仅用于已过时间。
-  const buckets = mode === 'year'
-    ? Array.from({length:Number(end.slice(5, 7))}, (_, index) => {
-      const prefix = year + '-' + String(index + 1).padStart(2, '0');
-      const days = daily.filter(day => day.date.startsWith(prefix));
-      return bucket(String(index + 1), days);
-    })
-    : daily.map(day => bucket(String(Number(day.date.slice(8))), [day]));
-  const title = mode === 'month' ? year + ' 年 ' + Number(selection.slice(5)) + ' 月运动月报' : year + ' 年运动年报';
+  const buckets = daily.map(day => bucket(String(Number(day.date.slice(8))), [day]));
+  const title = year + ' 年 ' + Number(selection.slice(5)) + ' 月运动月报';
   const notes = ['仅统计可读取记录 · 力量训练不计距离 · 日期按北京时间'];
   if (pendingDays) notes.push('未同步 ' + pendingDays + ' 天，不当作没有运动');
   if (unavailable) notes.push('详情不可读取 ' + unavailable + ' 条，未计入统计');
   if (summary.missingMetrics) notes.push('指标缺失 ' + summary.missingMetrics + ' 次：距离未提供 ' + summary.missingDistance + ' 次，负荷未提供 ' + summary.missingLoad + ' 次');
-  return {mode, selection, title, start, end, ongoing:end < fullEnd, syncedAt:data.syncedAt,
+  return {selection, title, start, end, ongoing:end < fullEnd, syncedAt:data.syncedAt,
     ...summary,
     activeDays:unknown ? null : daily.filter(day => day.count).length,
     pendingDays, unavailable, sports, buckets, notes};
@@ -125,16 +119,9 @@ export function drawReport(canvas, report, name, metric = 'distanceKm', brand = 
   ctx.fillStyle = '#202820'; ctx.fillRect(0, 0, 1080, 820);
   ctx.fillStyle = '#e85a31'; ctx.fillRect(0, 330, 1080, 250);
   text(title, 72, 78, 25, '#f1eee4', 600, 650);
-  text(report.mode === 'year' ? '年度记录' : '月度记录', 830, 78, 24, '#f1eee4', 600, 178);
+  text('月度记录', 830, 78, 24, '#f1eee4', 600, 178);
   text(report.selection.slice(0, 4), 68, 210, 120, '#f1eee4', 700, 440);
-  // 年报右侧用已覆盖的月份数延续“数字 + 小字单位”的版式，避免孤立的“年”字。
-  if (report.mode === 'month') text(report.selection.slice(5), 696, 252, 186, '#e85a31', 700, 300);
-  else {
-    const months = String(report.buckets.length);
-    const monthsWidth = measure(months, 186, 700);
-    text(months, 696, 252, 186, '#e85a31', 700, monthsWidth + 1);
-    text('个月', 696 + monthsWidth + 10, 252, 34, '#bec5b7', 600, 90);
-  }
+  text(report.selection.slice(5), 696, 252, 186, '#e85a31', 700, 300);
   text(pretty(report.start) + ' — ' + pretty(report.end), 72, 262, 24, '#bec5b7');
   text('距离', 72, 390, 25, '#202820', 600);
   annotated(distanceNumber(report.distanceKm), 'km', 68, 522, 116, '#202820', 700, 46, 18, unitColors.orange);
@@ -153,7 +140,7 @@ export function drawReport(canvas, report, name, metric = 'distanceKm', brand = 
   });
   text('活跃 ' + (report.activeDays ?? '—') + ' 天', 72, 762, 24, '#bec5b7');
   // 图表头部：小字标签说明统计口径，下方给出对应的日均／月均值。
-  text((report.mode === 'year' ? '月均' : '日均') + spec.label, 72, 888, 22, '#77796e', 600);
+  text('日均' + spec.label, 72, 888, 22, '#77796e', 600);
   const days = report.buckets.length;
   const average = days ? {
     distanceKm:report.distanceKm === null ? null : formatDistance(report.distanceKm / days),
@@ -187,7 +174,7 @@ export function drawReport(canvas, report, name, metric = 'distanceKm', brand = 
     const height = (amount ?? 0) / max * 230;
     ctx.fillStyle = '#d9512b';
     if (amount !== null && amount > 0) ctx.fillRect(x, 1190 - height, barWidth, height);
-    if (report.mode === 'year' || index === 0 || Number(bucket.label) % 5 === 0 || index === report.buckets.length - 1 && (step >= 40 || Number(bucket.label) % 5 > 2)) {
+    if (index === 0 || Number(bucket.label) % 5 === 0 || index === report.buckets.length - 1 && (step >= 40 || Number(bucket.label) % 5 > 2)) {
       text(bucket.label, x, 1227, 21, '#77796e', 400, step - 1);
     }
   });
@@ -209,16 +196,11 @@ export function drawReport(canvas, report, name, metric = 'distanceKm', brand = 
   text(report.selection, 850, canvas.height - 75, 22, '#77796e', 600, 158);
 }
 
-function yearOptions(data, today) {
-  return availableYears(data, today).map(year => `<option value="${year}">${year} 年</option>`).join('');
-}
-
 export function renderReportPanel(data, today = beijingDate()) {
-  return `<section class="report-section" id="reports" aria-labelledby="report-title"><div class="section-head"><h2 id="report-title"><span class="section-number">06</span>月报／年报分享</h2><p>把这一程，存成一张图片</p></div>
+  const annualYear = availableYears(data, today)[0];
+  return `<section class="report-section" id="reports" aria-labelledby="report-title"><div class="section-head"><h2 id="report-title"><span class="section-number">06</span>月报分享</h2><div class="report-section-actions"><p>把这一程，存成一张图片</p><a class="report-annual-link" href="annual.html?year=${annualYear}">查看 ${annualYear} 年度回顾 <span aria-hidden="true">↗</span></a></div></div>
     <div class="report-panel">
-    <form id="report-form" class="report-controls"><div class="history-field"><label for="report-mode">报表类型</label><select id="report-mode"><option value="month">运动月报</option><option value="year">运动年报</option></select></div>
-    <div class="history-field" id="report-month-field"><label for="report-month">月份</label><input id="report-month" type="month" required min="${data.period.start.slice(0, 7)}" max="${today.slice(0, 7)}" value="${(data.period.end < today ? data.period.end : today).slice(0, 7)}"></div>
-    <div class="history-field" id="report-year-field" hidden><label for="report-year">年份</label><select id="report-year" disabled>${yearOptions(data, today)}</select></div>
+    <form id="report-form" class="report-controls"><div class="history-field"><label for="report-month">月份</label><input id="report-month" type="month" required min="${data.period.start.slice(0, 7)}" max="${today.slice(0, 7)}" value="${(data.period.end < today ? data.period.end : today).slice(0, 7)}"></div>
     <div class="history-field"><label for="report-metric">图表指标</label><select id="report-metric">${Object.entries(reportMetrics).map(([key, spec]) => `<option value="${key}">${spec.label}</option>`).join('')}</select></div>
     <button type="button" id="report-generate">生成分享图片</button></form>
     <p id="report-status" class="report-intro" role="status" aria-live="polite"></p>
@@ -232,9 +214,7 @@ export function initializeReports(initialData, name, brand = '', brandZh = '') {
   let imageUrl;
   let imageFile;
   const form = document.getElementById('report-form');
-  const mode = document.getElementById('report-mode');
   const month = document.getElementById('report-month');
-  const year = document.getElementById('report-year');
   const metric = document.getElementById('report-metric');
   const result = document.getElementById('report-result');
   const status = document.getElementById('report-status');
@@ -254,11 +234,6 @@ export function initializeReports(initialData, name, brand = '', brandZh = '') {
     status.textContent = message;
   }
   form.addEventListener('change', () => {
-    const annual = mode.value === 'year';
-    document.getElementById('report-month-field').hidden = annual;
-    document.getElementById('report-year-field').hidden = !annual;
-    month.disabled = annual;
-    year.disabled = !annual;
     invalidate('报表选项已调整，请生成分享图片。');
   });
   async function generateReport(event) {
@@ -267,7 +242,7 @@ export function initializeReports(initialData, name, brand = '', brandZh = '') {
     const request = revision;
     generate.disabled = true;
     try {
-      const report = createReport(data, mode.value, mode.value === 'month' ? month.value : year.value, beijingDate());
+      const report = createReport(data, month.value, beijingDate());
       await document.fonts.ready;
       if (request !== revision) return;
       const canvas = document.createElement('canvas');
@@ -278,11 +253,11 @@ export function initializeReports(initialData, name, brand = '', brandZh = '') {
       image.src = imageUrl;
       image.height = canvas.height;
       image.alt = reportSummary(report);
-      imageFile = typeof File === 'function' ? new File([blob], '运动' + (report.mode === 'month' ? '月报' : '年报') + '-' + report.selection + '.png', {type:'image/png'}) : undefined;
+      imageFile = typeof File === 'function' ? new File([blob], '运动月报-' + report.selection + '.png', {type:'image/png'}) : undefined;
       document.getElementById('report-summary').textContent = image.alt;
       document.getElementById('report-image-info').textContent = `1080 × ${canvas.height} 像素${isMobile() ? ' · 长按下方图片也可保存。' : ''}`;
       download.href = imageUrl;
-      download.download = imageFile?.name || '运动' + (report.mode === 'month' ? '月报' : '年报') + '-' + report.selection + '.png';
+      download.download = imageFile?.name || '运动月报-' + report.selection + '.png';
       const canShareFile = isMobile() && imageFile && typeof globalThis.navigator?.canShare === 'function' && typeof globalThis.navigator.share === 'function' && globalThis.navigator.canShare({files:[imageFile]});
       save.hidden = !canShareFile;
       download.hidden = Boolean(canShareFile);
@@ -313,9 +288,6 @@ export function initializeReports(initialData, name, brand = '', brandZh = '') {
     month.min = data.period.start.slice(0, 7);
     month.max = nextToday.slice(0, 7);
     if (month.value < month.min || month.value > month.max || !availableYears(data, nextToday).includes(month.value.slice(0, 4))) month.value = (data.period.end < nextToday ? data.period.end : nextToday).slice(0, 7);
-    const previous = year.value;
-    year.innerHTML = yearOptions(data, nextToday);
-    if (availableYears(data, nextToday).includes(previous)) year.value = previous;
     invalidate('数据或日期已更新，请重新生成分享图片。');
   };
 }

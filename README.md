@@ -18,7 +18,7 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 | 活动日历 | 用全年热力图或手机月历回看每天的运动，切换距离、时长与负荷 |
 | 周月趋势 | 按周、月汇总运动量，将本周、本月与上一周期的同期数据比较 |
 | 成绩与积累 | 查看跑步最佳用时、骑行距离与功率纪录，追踪里程、次数和活跃日等累计目标 |
-| 回顾与分享 | 生成月报、年报，预览并下载 PNG 图片，全部在浏览器本地完成 |
+| 回顾与分享 | 生成月报 PNG，打开六幕年度回顾并导出 1080 × 1440 年度封面，全部在浏览器本地完成 |
 | 装备维护 | 查看自行车与配件里程，汇总临近或已达建议更换里程的配件 |
 
 ### 桌面概览
@@ -48,12 +48,27 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 </details>
 
 <details>
-<summary><strong>分享图片</strong>：把一个月或一年的运动保存下来</summary>
+<summary><strong>月报图片</strong>：把一个月保存下来</summary>
 
-图片包含周期总览、运动量图表和各运动类型明细，可下载或在手机上长按保存。
+图片包含月度总览、运动量图表和各运动类型明细，可下载或在手机上长按保存。
 
 <p align="center">
   <img src="docs/images/monthly-report.png" alt="运动月报：距离、时长、次数、负荷、每日图表与运动类型明细" width="480">
+</p>
+
+</details>
+
+<details>
+<summary><strong>年度回顾</strong>：六幕叙事与年度封面</summary>
+
+按年份查看总量、十二个月节奏、运动构成、年度高峰、个人纪录与退役装备；进行中的年份与上一年相同日期比较，未同步和缺失指标不会被当作零值。页面可导出 3:4 年度封面。
+
+<p align="center">
+  <img src="docs/images/annual-review.png" alt="年度回顾：年份封面、总量、十二个月、运动构成、年度高峰、纪录与退役装备" width="720">
+</p>
+
+<p align="center">
+  <img src="docs/images/annual-cover.png" alt="2026 年度分享封面：距离、月度柱状图、活跃天数、运动时长、累计爬升与年度纪录" width="300">
 </p>
 
 </details>
@@ -74,7 +89,7 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 | 流程编排 | `.github/workflows/site.yml`、`scripts/site-sync.mjs` | 领取批次，选择成功基线，依次执行同步、构建、测试、提交、部署与回执 |
 | 取数与合并 | `scripts/fetch-site-data.mjs`、`scripts/activity-sync.mjs` | 查询平台数据，按真实平台标识关联，保留未返回的历史与已知指标 |
 | 成绩同步 | `scripts/update-personal-bests.mjs` | 获取全历史配速、功率曲线，候选功率纪录按原始流四舍五入，并从活动快照计算最远骑行 |
-| 静态构建 | `scripts/build.mjs` | 读取资料和快照，生成内嵌首屏数据的 `docs/index.html` |
+| 静态构建 | `scripts/build.mjs` | 读取资料和快照，生成内嵌首屏数据的 `docs/index.html` 与 `docs/annual.html` |
 | 展示与交互 | `docs/app.js`、`docs/*.mjs`、`docs/style.css` | 日历、筛选、趋势、报表与装备展示，以及同源快照刷新 |
 | 结果通知 | `scripts/notify-site.py` | 独立发送发布成功或失败邮件，并提供运行日志链接 |
 
@@ -105,7 +120,7 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 
 合并按平台 ID 和已有真实链接关联，冲突即停止，不按日期或名称猜测。Strava 未返回的历史记录与已知负荷、组数予以保留，并生成历史修正报告。删除事件和全量列表缺行都只在 Strava 详情返回 404 时移除记录，避免把网络或权限问题当成删除；移除后活动列表、周统计和里程碑按剩余记录重算，个人最佳成绩来自 Intervals.icu，若该平台仍保留原活动则可能继续显示。
 
-提交的数据文件为 `docs/activities.json`、`docs/personal-bests.json` 和 `docs/index.html`。推送冲突时停止，不强推；失败同步即使已经将快照提交到 `main`，后续普通代码发布仍从成功版本取数据，避免将失败残留发布上线。
+提交的数据文件为 `docs/activities.json`、`docs/personal-bests.json`、`docs/index.html` 和 `docs/annual.html`。推送冲突时停止，不强推；失败同步即使已经将快照提交到 `main`，后续普通代码发布仍从成功版本取数据，避免将失败残留发布上线。
 
 ### 结果通知
 
@@ -130,9 +145,11 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 | `app.js`、`calendar.mjs` | 页面协调、年度范围、运动类型筛选、日期选择与月历交互 |
 | `history.mjs`、`trends.mjs` | 全历史查询、分页、周月聚合与同期对比 |
 | `personal-bests.mjs`、`milestones.mjs` | 最佳成绩与全历史累计目标 |
-| `reports.mjs` | 独立周期选择、月报年报预览与 PNG 导出 |
+| `reports.mjs`、`annual.mjs` | 月报预览与 PNG 导出；年度模型、六幕页面与年度封面 |
 
 全年活动默认查看最近 365 天，也可选择自然年。其年份与运动类型筛选只作用于年度概览和每日视图；近期记录、历史查询、趋势、成绩、里程碑、分享报表和装备各自保持独立状态。趋势有自己的范围与类型筛选；成绩、里程碑和装备覆盖全部历史。
+
+年度回顾使用独立页面 `annual.html?year=2026`。页面按年份生成紧凑模型，默认打开最近年份；进行中年度只统计已同步日期，并与上一年相同月日比较。未来月份显示为尚未开始，未同步月份使用纹理，指标缺失时不计算增减比例。
 
 桌面以热力图和表格展示，宽度不超过 600px 时默认使用月历与纵向活动卡片。日期选择支持键盘操作，“回到今天”按北京时间定位。刷新保留有效的筛选、日期、分页和装备展开状态；数据与日期没有变化时不重建活动视图，装备内容没有变化时不重建装备节点。
 
@@ -182,6 +199,7 @@ Pogacha 是「波咖茶」的英文名，谐音公路车手 Tadej Pogačar，仅
 .
 ├── docs/                         # Pages 发布目录
 │   ├── index.html                # 构建产物，不手工编辑
+│   ├── annual.html               # 年度回顾构建产物，不手工编辑
 │   ├── activities.json           # 活动与装备公开快照
 │   ├── personal-bests.json        # 个人最佳成绩公开快照
 │   ├── app.js                    # 浏览器入口
@@ -207,7 +225,8 @@ node scripts/build.mjs
 python3 -m http.server 8787 --bind 127.0.0.1 --directory docs
 ```
 
-访问 <http://127.0.0.1:8787/>。修改页面结构时编辑 `scripts/build.mjs`，修改计算或交互时编辑 `docs/` 下对应模块，然后重新构建；不要直接修改生成的 `docs/index.html`。
+访问 <http://127.0.0.1:8787/>。修改页面结构时编辑 `scripts/build.mjs`，修改计算或交互时编辑 `docs/` 下对应模块，然后重新构建；不要直接修改生成的 `docs/index.html` 或 `docs/annual.html`。
+年度回顾可访问 <http://127.0.0.1:8787/annual.html?year=2026>。`scripts/build.mjs` 同时生成首页和年度页。
 
 ### 验证
 

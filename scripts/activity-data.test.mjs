@@ -23,7 +23,7 @@ test('力量训练距离不适用，其他运动的缺失和零值在所有统�
     const journal = createJournal(data);
     const day = journal.daily.find(day => day.date === strength.date);
     const trend = createTrends(data, '2026', 'month', period.end).at(-1);
-    const report = createReport(data, 'month', '2026-10', period.end);
+    const report = createReport(data, '2026-10', period.end);
     for (const actual of [day, trend, report]) {
       for (const key of ['distanceKm', 'durationSeconds', 'trainingLoad', 'missingDistance', 'missingLoad']) assert.equal(actual[key], summary[key]);
     }
@@ -44,7 +44,7 @@ test('入库与跨视图汇总保留亚十米精度，格式化不改变原始�
   const data = snapshot(records);
   assert.equal(createJournal(data).distance, 2.008);
   assert.equal(createTrends(data, '2026', 'month', period.end).at(-1).distanceKm, 2.008);
-  assert.equal(createReport(data, 'month', '2026-10', period.end).distanceKm, 2.008);
+  assert.equal(createReport(data, '2026-10', period.end).distanceKm, 2.008);
   assert.equal(createMilestones(data).tracks.find(track => track.key === 'distance').total, 2.008);
   assert.match(renderDayRecords(records), /1\.00<small>km/);
   assert.equal(records[0].distanceKm, 1.004);

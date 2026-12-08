@@ -77,6 +77,7 @@ test('云端提交包含个人资料快照，即使只有资料发生变化', ()
     return args[0] === 'status' ? ' M data/profile.json' : commit;
   });
   assert.ok(calls.find(args => args[0] === 'add').includes('data/profile.json'));
+  assert.ok(calls.find(args => args[0] === 'add').includes('docs/annual.html'));
   assert.ok(calls.some(args => args[0] === 'push'));
 });
 
@@ -117,7 +118,7 @@ test('real git push conflicts are rejected without overwriting remote changes', 
   git(local, ['config','user.email','test@example.test']);
   await mkdir(join(local, 'docs'));
   await mkdir(join(local, 'data'));
-  for (const name of ['activities.json','personal-bests.json','index.html']) await writeFile(join(local,'docs',name), 'published');
+  for (const name of ['activities.json','personal-bests.json','index.html','annual.html']) await writeFile(join(local,'docs',name), 'published');
   await writeFile(join(local,'data/profile.json'), profile);
   await writeFile(join(local,'data/power-best-values.json'), '{"version":1,"values":{}}');
   git(local, ['add','.']);

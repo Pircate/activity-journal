@@ -1,0 +1,166 @@
+.annual-page{background:#131313;color:#f5f5f5}
+.annual-page .skip{position:fixed}
+.annual-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1280px;margin:0 auto;padding:16px 32px;border-bottom:.5px solid #353535;background:#131313}
+.annual-topbar .brand{flex-shrink:0}
+.annual-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.annual-top-actions label{font-size:.75rem;color:#b5b5b5}
+.annual-top-actions select,.annual-top-actions button{min-height:40px;border:.5px solid #4f4f4f;border-radius:8px;background:#1c1c1c;color:#f5f5f5;font:inherit;font-size:.8125rem}
+.annual-top-actions select{padding:7px 30px 7px 11px}
+.annual-top-actions button{padding:8px 16px;border-color:#fc4c02;background:#fc4c02;font-weight:600;cursor:pointer}
+.annual-top-actions button:hover{background:#d83e00}
+.annual-top-actions button:disabled{opacity:.45;cursor:not-allowed}
+.annual-top-actions button:focus-visible,.annual-top-actions select:focus-visible,.annual-chapter-nav a:focus-visible,.annual-share-cta:focus-visible,.annual-dialog button:focus-visible,.annual-download:focus-visible{outline:2px solid #fc4c02;outline-offset:3px}
+.annual-chapter-nav{position:sticky;top:73px;z-index:19;display:flex;justify-content:center;gap:clamp(12px,3vw,34px);max-width:1280px;margin:0 auto;padding:10px 32px;border-bottom:.5px solid #2b2b2b;background:#131313;overflow-x:auto;scrollbar-width:none}
+.annual-chapter-nav::-webkit-scrollbar{display:none}
+.annual-chapter-nav a{display:inline-flex;align-items:center;min-height:34px;color:#777;font-size:.75rem;white-space:nowrap;border-bottom:2px solid transparent}
+.annual-chapter-nav a:hover{color:#f5f5f5}
+.annual-chapter-nav a[aria-current]{color:#f5f5f5;border-bottom-color:#fc4c02}
+#annual-content{max-width:1200px;margin:0 auto;padding:0 32px}
+.annual-report{width:100%}
+.annual-scene{position:relative;min-height:min(860px,92vh);padding:112px 0;border-bottom:.5px solid #2b2b2b;scroll-margin-top:128px}
+.annual-scene:last-child{border-bottom:0}
+.annual-kicker{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:#b5b5b5;font-size:.75rem;letter-spacing:.08em}
+.annual-kicker span{padding-right:12px;border-right:.5px solid #4a4a4a;color:#fc4c02;font-variant-numeric:tabular-nums}
+.annual-scene-head{max-width:820px;margin-bottom:64px}
+.annual-scene-head h2{max-width:760px;margin:0;font-size:clamp(2.15rem,4.6vw,4.75rem);font-weight:600;line-height:1.04;letter-spacing:-.055em}
+.annual-scene-cover{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100vh - 120px);padding-top:72px;overflow:hidden}
+.annual-cover-grid{position:relative;z-index:1;min-height:62vh}
+.annual-cover-grid h1{max-width:820px;margin:0;font-size:clamp(3.2rem,8.2vw,8.75rem);font-weight:600;line-height:.98;letter-spacing:-.07em}
+.annual-cover-grid h1 span{display:block}
+.annual-cover-period{margin:28px 0 0;color:#b5b5b5;font-size:.875rem;font-variant-numeric:tabular-nums}
+.annual-cover-year{position:absolute;right:-24px;bottom:-.18em;z-index:0;margin:0;color:#1c1c1c;font-size:clamp(10rem,28vw,25rem);font-weight:700;line-height:.72;letter-spacing:-.08em;font-variant-numeric:tabular-nums;pointer-events:none}
+.annual-cover-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;margin-top:60px;padding-top:18px;border-top:.5px solid #353535;color:#777;font-size:.75rem}
+.annual-total-hero{padding:0 0 56px;border-bottom:.5px solid #353535}
+.annual-total-hero>p{margin:0 0 18px;color:#b5b5b5;font-size:.8125rem}
+.annual-total-hero>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 18px}
+.annual-total-hero strong{color:#fc4c02;font-size:clamp(4rem,11vw,9.5rem);font-weight:700;line-height:.86;letter-spacing:-.075em;font-variant-numeric:tabular-nums}
+.annual-total-hero small{color:#b5b5b5;font-size:clamp(1rem,2vw,1.75rem);font-weight:600}
+.annual-compare{display:inline-flex;align-items:center;width:fit-content;margin-top:24px;padding:5px 10px;border:.5px solid #3d3d3d;border-radius:999px;color:#b5b5b5;font-size:.75rem;font-variant-numeric:tabular-nums}
+.annual-compare.compact{margin-top:0;padding:3px 8px;font-size:.6875rem}
+.annual-compare-up{border-color:#285b39;color:#7ddc8b}
+.annual-compare-down{border-color:#623a33;color:#ff9b8f}
+.annual-compare-same{color:#f5f5f5}
+.annual-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding-top:46px}
+.annual-stat{min-width:0;padding:0 28px;border-left:.5px solid #353535}
+.annual-stat:first-child{padding-left:0;border-left:0}
+.annual-stat dt{margin-bottom:8px;color:#b5b5b5;font-size:.75rem}
+.annual-stat dd{margin:0;font-size:clamp(1.2rem,2.3vw,2rem);font-weight:600;line-height:1.2;letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.annual-stat p{margin:12px 0 0}
+.annual-note{margin:36px 0 0;color:#777;font-size:.75rem;line-height:1.7}
+.annual-rhythm-head{display:flex;justify-content:space-between;gap:16px;margin-bottom:26px;color:#b5b5b5;font-size:.75rem}
+.annual-rhythm-head p{margin:0}
+.annual-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:clamp(6px,1.4vw,18px);height:360px;padding:0 0 1px;border-bottom:.5px solid #4a4a4a}
+.annual-month{position:relative;display:flex;align-items:flex-end;height:100%;min-width:0}
+.annual-month::before{content:"";position:absolute;inset:0;border-left:.5px solid #242424;pointer-events:none}
+.annual-month-bar{width:100%;height:var(--value);min-height:2px;border-radius:3px 3px 0 0;background:#fc4c02}
+.annual-month[data-state="future"] .annual-month-bar{height:2px;background:#343434}
+.annual-month[data-state="pending"] .annual-month-bar{height:2px;background:repeating-linear-gradient(135deg,#303030 0,#303030 3px,#777 3px,#777 5px)}
+.annual-month[data-state="partial"] .annual-month-bar{background:linear-gradient(#fc4c02,#fc4c02) top/100% calc(100% - 5px) no-repeat,repeating-linear-gradient(135deg,#4b2a1b 0,#4b2a1b 3px,#a04b1c 3px,#a04b1c 5px)}
+.annual-month-number{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);color:#777;font-size:.75rem;font-variant-numeric:tabular-nums}
+.annual-rhythm-note{margin:52px 0 0;color:#b5b5b5;font-size:.8125rem}
+.annual-sport-bar{display:flex;height:16px;overflow:hidden;border-radius:999px;background:#292929}
+.annual-sport-bar i{display:block;width:var(--sport-share);min-width:2px;background:var(--sport-color)}
+.annual-sport-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:42px 0 0;padding:0;list-style:none;border-top:.5px solid #353535}
+.annual-sport-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:8px 16px;padding:20px 0;border-bottom:.5px solid #353535}
+.annual-sport-list li:nth-child(odd){padding-right:32px}
+.annual-sport-list li:nth-child(even){padding-left:32px;border-left:.5px solid #353535}
+.annual-sport-list li>div{display:flex;align-items:center;gap:10px;min-width:0}
+.annual-sport-list i{width:9px;height:9px;flex-shrink:0;border-radius:2px;background:var(--sport-color)}
+.annual-sport-list span{font-weight:600;overflow-wrap:anywhere}
+.annual-sport-list strong{font-size:.875rem;font-weight:500;font-variant-numeric:tabular-nums}
+.annual-sport-list small{color:#777;font-size:.75rem;font-variant-numeric:tabular-nums}
+.annual-sport-list p{grid-column:1/-1;margin:0;color:#b5b5b5;font-size:.75rem;font-variant-numeric:tabular-nums}
+.annual-peaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:.5px solid #353535;border-bottom:.5px solid #353535}
+.annual-peak-card{display:flex;flex-direction:column;min-height:330px;padding:28px;border-left:.5px solid #353535}
+.annual-peak-card:first-child{border-left:0;padding-left:0}
+.annual-peak-card:last-child{padding-right:0}
+.annual-peak-card>p{margin:0 0 auto;color:#b5b5b5;font-size:.75rem}
+.annual-peak-card>strong{margin-bottom:auto;color:#777;font-size:1.5rem;font-weight:500}
+.annual-peak-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.annual-peak-value strong{font-size:clamp(2rem,4vw,3.75rem);font-weight:650;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.annual-peak-value small{color:#b5b5b5;font-size:1rem;font-weight:500}
+.annual-peak-card>span{margin-top:14px;color:#b5b5b5;font-size:.75rem;font-variant-numeric:tabular-nums}
+.annual-peak-card>a{display:inline-flex;width:fit-content;margin-top:24px;color:#fc4c02;font-size:.75rem;font-weight:600}
+.annual-record-summary{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px;padding-bottom:32px;border-bottom:.5px solid #353535}
+.annual-record-summary p{margin:0;color:#b5b5b5;font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.55}
+.annual-record-summary p:first-child{color:#f5f5f5}
+.annual-record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.annual-record-card{min-height:160px;padding:20px;border:.5px solid #353535;border-radius:12px;background:#1c1c1c}
+.annual-record-card p{margin:0 0 26px;color:#b5b5b5;font-size:.75rem}
+.annual-record-card strong{display:block;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:650;line-height:1.1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.annual-record-card span{display:block;margin-top:12px;color:#777;font-size:.75rem}
+.annual-retired{margin-top:56px;padding-top:32px;border-top:.5px solid #353535}
+.annual-retired h3{margin:0 0 18px;font-size:.875rem;font-weight:600}
+.annual-retired-list{margin:0;padding:0;list-style:none}
+.annual-retired-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:20px;padding:12px 0;border-top:.5px solid #2b2b2b}
+.annual-retired-list li:first-child{border-top:0}
+.annual-retired-list span{font-size:.875rem;font-weight:500}
+.annual-retired-list time,.annual-retired-list strong{color:#b5b5b5;font-size:.75rem;font-weight:400;font-variant-numeric:tabular-nums}
+.annual-retired-list strong{color:#fc4c02;font-size:.875rem;font-weight:600}
+.annual-empty-copy{margin:0;color:#777;font-size:.8125rem}
+.annual-share-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:56px;padding:11px 20px;border:.5px solid #fc4c02;border-radius:8px;background:#fc4c02;color:#fff;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.annual-share-cta:hover{background:#d83e00}
+.annual-share-cta:disabled{opacity:.45;cursor:not-allowed}
+.annual-share-note{margin:10px 0 0;color:#777;font-size:.75rem}
+.annual-footer{display:flex;justify-content:space-between;gap:24px;max-width:1200px;margin:0 auto;padding:22px 32px 32px;border-top:.5px solid #353535;color:#777;font-size:.75rem}
+.annual-footer p{margin:0}
+.annual-dialog{width:min(92vw,620px);max-height:92vh;padding:0;border:.5px solid #4a4a4a;border-radius:14px;background:#1c1c1c;color:#f5f5f5;overflow:auto}
+.annual-dialog::backdrop{background:rgb(0 0 0 / .78)}
+.annual-dialog-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-bottom:.5px solid #353535;background:#1c1c1c}
+.annual-dialog-head h2{margin:0;font-size:1rem;font-weight:600}
+.annual-dialog-head button{min-height:38px;padding:7px 12px;border:.5px solid #4f4f4f;border-radius:7px;background:#252525;color:#f5f5f5;font:inherit;font-size:.75rem;cursor:pointer}
+.annual-share-status{margin:0;padding:14px 18px 0;color:#b5b5b5;font-size:.75rem;min-height:24px}
+.annual-share-preview{padding:18px}
+.annual-share-preview img{display:block;width:100%;height:auto;border-radius:8px;background:#131313}
+.annual-share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:0 18px 18px}
+.annual-share-actions button,.annual-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:.5px solid #fc4c02;border-radius:8px;background:#fc4c02;color:#fff;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer}
+.annual-share-actions button[hidden],.annual-download[hidden]{display:none}
+.annual-share-actions p{margin:0;color:#777;font-size:.75rem}
+@media(max-width:900px){
+  #annual-content,.annual-topbar,.annual-chapter-nav,.annual-footer{padding-left:24px;padding-right:24px}
+  .annual-scene{min-height:auto;padding:88px 0}
+  .annual-scene-cover{min-height:calc(100vh - 120px)}
+  .annual-cover-grid{min-height:52vh}
+  .annual-cover-year{right:-16px;bottom:-.12em}
+  .annual-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}
+  .annual-stat:nth-child(3){padding-left:0;border-left:0}
+  .annual-peaks{grid-template-columns:1fr}
+  .annual-peak-card{min-height:220px;padding:24px 0;border-left:0;border-top:.5px solid #353535}
+  .annual-peak-card:first-child{border-top:0}
+  .annual-record-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .annual-topbar{position:relative;align-items:flex-start;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .annual-top-actions{width:100%;justify-content:space-between}
+  .annual-top-actions select{flex:1;min-width:0}
+  .annual-top-actions button{flex-shrink:0}
+  .annual-chapter-nav{top:0;justify-content:flex-start;padding-top:6px;padding-bottom:6px}
+  #annual-content,.annual-topbar,.annual-chapter-nav,.annual-footer{padding-left:20px;padding-right:20px}
+  .annual-scene{padding:70px 0}
+  .annual-scene-cover{min-height:calc(100vh - 150px);padding-top:54px}
+  .annual-cover-grid h1{font-size:clamp(2.8rem,15vw,5.5rem)}
+  .annual-cover-year{margin-top:48px;font-size:47vw}
+  .annual-cover-footer{flex-direction:column;gap:6px;margin-top:44px}
+  .annual-scene-head{margin-bottom:44px}
+  .annual-scene-head h2{font-size:clamp(2rem,10vw,3rem)}
+  .annual-total-hero strong{font-size:clamp(3.5rem,19vw,6rem)}
+  .annual-stat-grid{grid-template-columns:1fr 1fr}
+  .annual-stat{padding:0 16px}
+  .annual-stat dd{font-size:1.25rem}
+  .annual-rhythm-head{flex-direction:column;gap:4px}
+  .annual-months{height:240px;gap:5px}
+  .annual-month-number{bottom:-26px;font-size:.6875rem}
+  .annual-sport-list{grid-template-columns:1fr}
+  .annual-sport-list li:nth-child(odd){padding-right:0}
+  .annual-sport-list li:nth-child(even){padding-left:0;border-left:0}
+  .annual-record-summary{grid-template-columns:1fr;gap:8px}
+  .annual-retired-list li{grid-template-columns:minmax(0,1fr) auto;gap:5px 16px}
+  .annual-retired-list time{grid-column:1;grid-row:2;justify-self:start}
+  .annual-retired-list strong{grid-column:2;grid-row:1/3;align-self:center}
+  .annual-share-cta{width:100%}
+  .annual-footer{flex-direction:column;gap:6px}
+  .annual-dialog{width:calc(100vw - 24px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .annual-page{scroll-behavior:auto}
+}

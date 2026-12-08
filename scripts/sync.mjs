@@ -5,7 +5,7 @@ import {beijingDate, compareActivityDates, shiftDate, validateData, isDate} from
 import {validatePersonalBests} from '../docs/personal-bests.mjs';
 import {matchCorosStrengthSets} from './update-data.mjs';
 import {fetchPersonalBests} from './update-personal-bests.mjs';
-import {buildHtml} from './build.mjs';
+import {buildAnnualHtml, buildHtml} from './build.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const week = 7 * 86400000;
@@ -40,7 +40,7 @@ export async function recoverTransaction(directory) {
   try { entries = JSON.parse(await readFile(path, 'utf8')); }
   catch (error) { if (error.code === 'ENOENT') return; throw error; }
   for (const {name, previous} of entries) {
-    if (!['docs/activities.json','docs/personal-bests.json','docs/index.html','data/profile.json','data/strength-sets.json','data/sync-state.json'].includes(name)) throw new Error('恢复日志路径无效');
+    if (!['docs/activities.json','docs/personal-bests.json','docs/index.html','docs/annual.html','data/profile.json','data/strength-sets.json','data/sync-state.json'].includes(name)) throw new Error('恢复日志路径无效');
     const target = resolve(directory, name);
     if (previous === null) await unlink(target).catch(error => {if (error.code !== 'ENOENT') throw error;});
     else { await writeFile(target + '.tmp', previous); await rename(target + '.tmp', target); }
@@ -73,7 +73,7 @@ async function readState(directory) {
 }
 
 export async function sync({directory = root, now = new Date(), corosInput, fetchActivities,
-  fetchBests = fetchPersonalBests, render = buildHtml, finishTime = () => new Date(), renameImpl} = {}) {
+  fetchBests = fetchPersonalBests, render = buildHtml, renderAnnual = buildAnnualHtml, finishTime = () => new Date(), renameImpl} = {}) {
   const lockPath = resolve(directory, 'output/sync.lock');
   await mkdir(dirname(lockPath), {recursive:true});
   let lock;
@@ -117,11 +117,12 @@ export async function sync({directory = root, now = new Date(), corosInput, fetc
     const personalBests = await fetchBests({activities:data.activities, now});
     validatePersonalBests(personalBests);
     const html = await render({data, personalBests, profile});
+    const annualHtml = await renderAnnual({data, personalBests, profile});
     const nextState = {cursor:new Date(window.before * 1000).toISOString(), lastSuccessfulSyncAt:finishTime().toISOString(),
       lastFullReconcileAt:window.full ? new Date(window.before * 1000).toISOString() : state.lastFullReconcileAt};
     syncWindow(nextState, new Date(nextState.lastSuccessfulSyncAt));
     await commitFiles(directory, [['docs/activities.json',json(data)], ['docs/personal-bests.json',json(personalBests)], ['data/profile.json',json(profile)],
-      ['docs/index.html',html], ['data/strength-sets.json',json(data.activities.filter(a => a.sport === 'WeightTraining' && a.activityUrl && a.sets !== null).map(a => ({activityUrl:a.activityUrl,sets:a.sets})))], ['data/sync-state.json',json(nextState)]], renameImpl);
+      ['docs/index.html',html], ['docs/annual.html',annualHtml], ['data/strength-sets.json',json(data.activities.filter(a => a.sport === 'WeightTraining' && a.activityUrl && a.sets !== null).map(a => ({activityUrl:a.activityUrl,sets:a.sets})))], ['data/sync-state.json',json(nextState)]], renameImpl);
     return {...report, mode:window.full ? 'full' : 'incremental', records:data.activities.length,
       syncedAt:data.syncedAt, period:data.period, cursor:nextState.cursor};
   } finally { await lock.close(); await unlink(lockPath); }
