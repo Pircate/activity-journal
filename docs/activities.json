@@ -4,8 +4,18 @@
     "start": "2020-01-01",
     "end": "2026-12-09"
   },
-  "syncedAt": "2026-12-09 20:48:59 +08:00",
+  "syncedAt": "2026-12-09 21:24:15 +08:00",
   "activities": [
+    {
+      "date": "2026-12-09",
+      "startTime": "20:21:17",
+      "sport": "VirtualRide",
+      "distanceKm": 30.2379,
+      "durationSeconds": 3619,
+      "elevationGain": 245,
+      "trainingLoad": null,
+      "stravaUrl": "https://www.strava.com/activities/21285544747"
+    },
     {
       "date": "2026-12-09",
       "startTime": "19:46:28",
