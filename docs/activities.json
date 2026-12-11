@@ -2,10 +2,21 @@
   "sourcePolicyVersion": 2,
   "period": {
     "start": "2020-01-01",
-    "end": "2026-12-09"
+    "end": "2026-12-11"
   },
-  "syncedAt": "2026-12-09 21:28:35 +08:00",
+  "syncedAt": "2026-12-11 15:46:58 +08:00",
   "activities": [
+    {
+      "date": "2026-12-11",
+      "startTime": "13:05:41",
+      "sport": "Ride",
+      "distanceKm": 64.4927,
+      "durationSeconds": 8881,
+      "elevationGain": 474,
+      "trainingLoad": 137,
+      "stravaUrl": "https://www.strava.com/activities/21305404902",
+      "activityUrl": "https://intervals.icu/activities/i221157065"
+    },
     {
       "date": "2026-12-09",
       "startTime": "19:46:28",
@@ -22374,56 +22385,56 @@
       {
         "name": "墨澜",
         "type": "Bike",
-        "distanceKm": 472.36128,
+        "distanceKm": 536.854,
         "components": [
           {
             "name": "UT 飞轮",
             "type": "Cassette",
-            "distanceKm": 3853.261,
+            "distanceKm": 3917.7538,
             "replacement": {
               "status": "available",
               "date": "2025-10-07",
-              "distanceKm": 3853.261
+              "distanceKm": 3917.7538
             }
           },
           {
             "name": "UT 链条",
             "type": "Chain",
-            "distanceKm": 3853.261,
+            "distanceKm": 3917.7538,
             "replacement": {
               "status": "available",
               "date": "2025-10-07",
-              "distanceKm": 3853.261
+              "distanceKm": 3917.7538
             }
           },
           {
             "name": "后胎 · 倍耐力",
             "type": "Tyre",
-            "distanceKm": 2287.961,
+            "distanceKm": 2352.4538,
             "replacement": {
               "status": "available",
               "date": "2026-06-10",
-              "distanceKm": 2287.961
+              "distanceKm": 2352.4538
             }
           },
           {
             "name": "前胎 · 倍耐力",
             "type": "Tyre",
-            "distanceKm": 2287.961,
+            "distanceKm": 2352.4538,
             "replacement": {
               "status": "available",
               "date": "2026-06-10",
-              "distanceKm": 2287.961
+              "distanceKm": 2352.4538
             }
           },
           {
             "name": "105 牙盘",
             "type": "Chainrings",
-            "distanceKm": 10927.534,
+            "distanceKm": 10992.027,
             "replacement": {
               "status": "available",
               "date": "2024-03-30",
-              "distanceKm": 10927.534
+              "distanceKm": 10992.027
             }
           }
         ]
